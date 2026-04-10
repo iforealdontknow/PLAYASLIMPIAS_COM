@@ -1,0 +1,808 @@
+/* =========================================================
+   RESET BÁSICO
+   ---------------------------------------------------------
+   Este bloque elimina márgenes y paddings por defecto del
+   navegador para que el diseño sea más consistente.
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   VARIABLES GLOBALES
+   ---------------------------------------------------------
+   Aquí están los colores, sombras, tamaños y valores base
+   que se reutilizan en todo el sitio.
+========================================================= */
+:root {
+  --primary: #0f6e8c;
+  --primary-dark: #084c61;
+  --accent: #15aabf;
+  --sand: #f5efe6;
+  --sea-soft: #eaf7fb;
+  --green-soft: #dff2ea;
+  --deep-green: #1f6f50;
+  --text: #1e293b;
+  --muted: #5b6b7a;
+  --white: #ffffff;
+  --border: rgba(15, 110, 140, 0.12);
+  --shadow: 0 12px 35px rgba(9, 44, 56, 0.10);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --container: 1180px;
+}
+
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  background: #f9fcfd;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   CONTENEDOR GENERAL
+   ---------------------------------------------------------
+   Limita el ancho del contenido y lo centra en pantalla.
+========================================================= */
+.container {
+  width: min(92%, var(--container));
+  margin: 0 auto;
+}
+
+/* =========================================================
+   TIPOGRAFÍA GENERAL
+========================================================= */
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  color: #113246;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+p {
+  color: var(--muted);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================================
+   HEADER / NAVBAR
+   ---------------------------------------------------------
+   Barra superior fija, con fondo semitransparente y blur.
+========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 110, 140, 0.08);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 20px;
+}
+
+/* =========================================================
+   MARCA / LOGO
+========================================================= */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-top {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.brand-bottom {
+  font-size: 1rem;
+  color: #12354a;
+  font-weight: 800;
+}
+
+/* =========================================================
+   MENÚ DE NAVEGACIÓN
+========================================================= */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav a {
+  color: #23485e;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+.nav-cta {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--white) !important;
+}
+
+/* =========================================================
+   BOTÓN HAMBURGUESA PARA MÓVIL
+========================================================= */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--primary-dark);
+  cursor: pointer;
+}
+
+/* =========================================================
+   HERO SECTION
+   ---------------------------------------------------------
+   Sección principal con imagen de fondo.
+   Usa la imagen dentro de la carpeta img.
+========================================================= */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(7, 45, 62, 0.40), rgba(7, 45, 62, 0.45)),
+    url("img/hero-playa.jpg") center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 35%),
+    linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.16));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  padding: 80px 0;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  color: var(--white);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.92);
+  font-size: 1.14rem;
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
+/* =========================================================
+   BOTONES GENERALES
+   ---------------------------------------------------------
+   Estilos base para todos los botones del sitio.
+========================================================= */
+.hero-actions,
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--white);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: var(--white);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+.full-btn {
+  width: 100%;
+}
+
+/* =========================================================
+   SECCIONES GENERALES
+========================================================= */
+.section {
+  padding: 100px 0;
+}
+
+.section-light {
+  padding: 70px 0;
+}
+
+.section-soft {
+  background: linear-gradient(180deg, #f3fbfd 0%, #eef8f5 100%);
+}
+
+/* =========================================================
+   ENCABEZADOS DE SECCIÓN
+========================================================= */
+.section-heading {
+  max-width: 850px;
+  margin-bottom: 45px;
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--sea-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   GRIDS GENERALES
+========================================================= */
+.cards-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.cards-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cards-grid.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* =========================================================
+   CARDS GENERALES
+   ---------------------------------------------------------
+   Base visual para tarjetas del sitio.
+========================================================= */
+.info-card,
+.content-card,
+.role-card,
+.contact-card,
+.about-logo-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.info-card h3,
+.content-card h3,
+.role-card h3,
+.contact-card h3,
+.about-logo-card h3 {
+  margin-bottom: 14px;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--sea-soft), var(--green-soft));
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   SECCIÓN "NUESTRO FIDEICOMISO"
+========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  margin-bottom: 28px;
+  align-items: stretch;
+}
+
+.about-logo-card {
+  text-align: center;
+}
+
+.about-logo {
+  width: 210px;
+  margin: 0 auto 18px auto;
+  object-fit: contain;
+}
+
+.about-text {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.about-text p + p {
+  margin-top: 16px;
+}
+
+/* =========================================================
+   OBJETIVOS EN DOS CARDS
+   ---------------------------------------------------------
+   Aquí el contenido de objetivos va en una card
+   y la imagen va en otra card separada al lado.
+========================================================= */
+.objectives-grid-custom {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.objectives-card {
+  height: 100%;
+}
+
+.objectives-card h3 {
+  margin-bottom: 14px;
+}
+
+.sub-objectives-title {
+  margin-top: 28px;
+}
+
+.objectives-image-card {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.objectives-side-image {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+/* =========================================================
+   LISTAS ESTILIZADAS
+========================================================= */
+.styled-list {
+  padding-left: 18px;
+}
+
+.styled-list li {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   SECCIÓN FUNCIONAMIENTO DEL FIDEICOMISO
+========================================================= */
+.how-it-works {
+  margin-top: 30px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.how-it-works h3 {
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   FLUJOGRAMA
+   ---------------------------------------------------------
+   Estilo base de la parte visual del flujo.
+========================================================= */
+.flow-wrapper {
+  margin-top: 38px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.flow-title {
+  margin-bottom: 26px;
+}
+
+.flowchart {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.flow-box {
+  min-height: 245px;
+  border-radius: 24px;
+  padding: 28px 22px;
+  color: white;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flow-box h4 {
+  color: white;
+  font-size: 2rem;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 14px;
+}
+
+.flow-box p {
+  color: rgba(255,255,255,0.94);
+  font-size: 1rem;
+}
+
+.orange-box {
+  background: #e7772f;
+}
+
+.lime-box {
+  background: #8eb317;
+}
+
+.green-box {
+  background: #1d6e28;
+}
+
+.flow-arrow {
+  font-size: 2.2rem;
+  color: var(--primary-dark);
+}
+
+.flow-note {
+  margin-top: 20px;
+  font-size: 0.96rem;
+}
+
+/* =========================================================
+   SEGUNDA VERSIÓN DEL FLUJOGRAMA CON IMÁGENES
+   ---------------------------------------------------------
+   Cada bloque lleva logo o imagen dentro de la card.
+========================================================= */
+.visual-flowchart .image-flow-box {
+  text-align: center;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.flow-image-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 20px 0;
+}
+
+.flow-image {
+  width: 75%;
+  max-width: 220px;
+  height: 120px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.image-flow-box p {
+  text-align: center;
+}
+
+/* =========================================================
+   CONTACTO
+========================================================= */
+.contact-section {
+  background:
+    linear-gradient(180deg, rgba(234,247,251,0.65), rgba(255,255,255,1));
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 26px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.contact-item i {
+  color: var(--primary);
+  width: 20px;
+}
+
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 30px;
+}
+
+.contact-form h3 {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1d3b4f;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #d7e5eb;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  outline: none;
+  transition: 0.25s ease;
+  background: #fcfeff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(21, 170, 191, 0.12);
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footer {
+  background: #0e3346;
+  color: rgba(255,255,255,0.88);
+  padding: 30px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer p {
+  color: rgba(255,255,255,0.74);
+  margin-top: 8px;
+}
+
+.back-top {
+  color: white;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ANIMACIONES AL HACER SCROLL
+   ---------------------------------------------------------
+   "reveal" es el estado inicial.
+   "visible" se agrega con JavaScript cuando el elemento
+   entra en pantalla.
+========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+@media (max-width: 1024px) {
+  .cards-grid.three,
+  .cards-grid.two,
+  .contact-grid,
+  .about-grid,
+  .flowchart,
+  .objectives-grid-custom {
+    grid-template-columns: 1fr;
+  }
+
+  .flowchart {
+    gap: 14px;
+  }
+
+  .flow-arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+
+  .flow-box {
+    min-height: auto;
+  }
+
+  .objectives-side-image {
+    min-height: 280px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE MÓVIL
+========================================================= */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 88px;
+    right: 4%;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+    padding: 18px;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 230px;
+  }
+
+  .nav.show {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 88vh;
+  }
+
+  .hero-content {
+    padding: 70px 0;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .info-card,
+  .content-card,
+  .role-card,
+  .contact-card,
+  .about-logo-card,
+  .about-text,
+  .contact-form,
+  .flow-wrapper {
+    padding: 22px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .objectives-side-image {
+    min-height: 240px;
+  }
+}
